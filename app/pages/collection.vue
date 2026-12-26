@@ -8,9 +8,14 @@ const { error, refresh } = await useAsyncData('plants', () => store.fetchPlants(
 
 <template>
   <UContainer class="py-12">
-    <h1 class="mb-8 text-3xl font-bold">
-      My collection
-    </h1>
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <h1 class="text-3xl font-bold">
+        My collection
+      </h1>
+      <UButton to="/plants/new" icon="i-lucide-plus">
+        Add a plant
+      </UButton>
+    </div>
 
     <LoadError v-if="error" @retry="refresh()" />
     <PlantGrid v-else-if="store.mine.length" :plants="store.mine" />

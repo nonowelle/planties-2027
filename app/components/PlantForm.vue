@@ -1,0 +1,75 @@
+<script setup lang="ts">
+const props = defineProps<{
+  /** The plant to edit; leave out to add a new one. */
+  plant?: PlantForm
+  cancelTo: string
+  save: (form: PlantForm) => Promise<void>
+}>()
+
+const state = reactive<Partial<PlantForm>>({
+  name: props.plant?.name ?? '',
+  purchasedOn: props.plant?.purchasedOn ?? '',
+  family: props.plant?.family,
+  watering: props.plant?.watering ?? '',
+  notes: props.plant?.notes ?? '',
+})
+
+const failed = ref(false)
+
+async function onSubmit(form: PlantForm) {
+  failed.value = false
+  try {
+    await props.save(form)
+  }
+  catch {
+    failed.value = true
+  }
+}
+</script>
+
+<template>
+  <!-- Fields are checked while typing, never on leaving them: a message appearing
+       or clearing as you click the button would move it out from under the mouse. -->
+  <UForm
+    :schema="plantFormSchema"
+    :state="state"
+    :validate-on="['input']"
+    :validate-on-input-delay="0"
+    class="space-y-6"
+    @submit="event => onSubmit(event.data)"
+  >
+    <UFormField label="Plant's name" name="name" required eager-validation>
+      <UInput v-model="state.name" autofocus class="w-full" />
+    </UFormField>
+    <UFormField label="Date of purchase" name="purchasedOn" required eager-validation>
+      <UInput v-model="state.purchasedOn" type="date" class="w-full" />
+    </UFormField>
+    <UFormField label="Family" name="family" required>
+      <USelect v-model="state.family" :items="[...PLANT_FAMILIES]" placeholder="Choose a family" class="w-full" />
+    </UFormField>
+    <UFormField label="Watering" name="watering" required eager-validation>
+      <UInput v-model="state.watering" placeholder="Every week" class="w-full" />
+    </UFormField>
+    <UFormField label="Notes" name="notes" eager-validation>
+      <UTextarea v-model="state.notes" :rows="4" class="w-full" />
+    </UFormField>
+
+    <UAlert
+      v-if="failed"
+      color="error"
+      variant="subtle"
+      icon="i-lucide-circle-alert"
+      title="We couldn't save your plant"
+      description="Nothing you typed is lost. Please try again."
+    />
+
+    <div class="flex gap-3">
+      <UButton type="submit" loading-auto>
+        {{ plant ? 'Save changes' : 'Add plant' }}
+      </UButton>
+      <UButton :to="cancelTo" color="neutral" variant="ghost">
+        Cancel
+      </UButton>
+    </div>
+  </UForm>
+</template>

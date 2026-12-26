@@ -4,20 +4,7 @@ definePageMeta({
   validate: route => /^\d+$/.test(String(route.params.id)),
 })
 
-const id = Number(useRoute().params.id)
-const store = usePlantsStore()
-const { error } = await useAsyncData(`plant-${id}`, () => store.fetchPlant(id).then(() => true))
-
-if (error.value) {
-  const notFound = error.value.status === 404
-  throw createError({
-    status: error.value.status ?? 500,
-    message: notFound ? 'We couldn\'t find that plant.' : 'We couldn\'t load that plant.',
-    fatal: true,
-  })
-}
-
-const plant = computed(() => store.current)
+const { plant, isOwner } = await usePlantPage()
 useSeoMeta({ title: () => plant.value?.name })
 
 // The date has no time zone, so format it in UTC to keep the same day everywhere.
@@ -40,7 +27,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
           {{ plant.name }}
         </h1>
         <p class="mt-2 text-muted">
-          {{ plant.owner.name }}'s plant
+          {{ isOwner ? 'Your plant' : `${plant.owner.name}'s plant` }}
         </p>
 
         <dl class="mt-8 space-y-5">
@@ -75,6 +62,13 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
             </dd>
           </div>
         </dl>
+
+        <div v-if="isOwner" class="mt-10 flex gap-3">
+          <UButton :to="`/plants/${plant.id}/edit`" icon="i-lucide-pencil">
+            Edit
+          </UButton>
+          <PlantDeleteButton :plant="plant" />
+        </div>
       </div>
     </div>
   </UContainer>

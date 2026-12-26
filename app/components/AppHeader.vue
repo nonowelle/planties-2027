@@ -4,6 +4,7 @@ const { loggedIn, user, clear } = useUserSession()
 const links = [
   { label: 'My collection', to: '/collection' },
   { label: 'All plants', to: '/plants' },
+  { label: 'Add a plant', to: '/plants/new' },
 ]
 
 async function signOut() {

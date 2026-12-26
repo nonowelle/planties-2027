@@ -22,5 +22,20 @@ export const usePlantsStore = defineStore('plants', () => {
     current.value = await request<PlantDetails>(`/api/plants/${id}`)
   }
 
-  return { plants, current, mine, inFamily, fetchPlants, fetchPlant }
+  async function createPlant(form: PlantForm) {
+    const { id } = await $fetch('/api/plants', { method: 'POST', body: form })
+    return id
+  }
+
+  async function updatePlant(id: number, form: PlantForm) {
+    await $fetch(`/api/plants/${id}`, { method: 'PUT', body: form })
+    if (current.value?.id === id) Object.assign(current.value, form)
+  }
+
+  async function deletePlant(id: number) {
+    await $fetch(`/api/plants/${id}`, { method: 'DELETE' })
+    plants.value = plants.value.filter(plant => plant.id !== id)
+  }
+
+  return { plants, current, mine, inFamily, fetchPlants, fetchPlant, createPlant, updatePlant, deletePlant }
 })
