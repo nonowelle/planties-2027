@@ -37,6 +37,10 @@ One step at a time: each step leaves a working app and is reviewed before the ne
 - [ ] **8. Comments.** Add and delete.
 - [ ] **9. Finish.** Tests for the permission rules, error page, deployment.
 
+## Rules for every step
+
+- Text typed by members goes through `plainText()`, which rejects HTML tags. Never show it with `v-html`.
+
 ## Fixed along the way
 
 - Deleting a plant used to leave its care entries and Cloudinary photos behind. Now they go too.
