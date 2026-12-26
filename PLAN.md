@@ -30,7 +30,7 @@ One step at a time: each step leaves a working app and is reviewed before the ne
 - [x] **1. Foundation.** Nuxt, Nuxt UI, Pinia, layout, home page.
 - [x] **2. Database.** Tables for users, plants, photos, care entries and comments; migrations; sample data.
 - [x] **3. Sign in with SSO.** Login, logout, session, protected pages, navigation for signed-in users.
-- [ ] **4. See plants.** API, Pinia store, "All plants" with family filter, "My collection", details page.
+- [x] **4. See plants.** API, Pinia store, "All plants" with family filter, "My collection", details page.
 - [ ] **5. Add, edit and delete a plant.** Shared form, validation, owner checks on the server.
 - [ ] **6. Photos.** Upload, gallery, remove.
 - [ ] **7. Care log.** Add and delete entries, now with a date on each one.
