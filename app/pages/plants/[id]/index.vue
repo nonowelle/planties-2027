@@ -17,7 +17,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
       All plants
     </UButton>
 
-    <div class="mt-6 grid gap-10 md:grid-cols-2">
+    <div class="mt-6 grid gap-8 md:grid-cols-[20rem_1fr] md:gap-10">
       <PlantGallery :photos="plant.photos" :name="plant.name" />
 
       <div>
@@ -70,6 +70,6 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
       </div>
     </div>
 
-    <CareLog v-if="isOwner" :plant-id="plant.id" class="mt-16 max-w-2xl" />
+    <CareLog v-if="isOwner" :plant-id="plant.id" class="mt-12 max-w-2xl" />
   </UContainer>
 </template>
