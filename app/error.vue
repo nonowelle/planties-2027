@@ -18,9 +18,11 @@ useSeoMeta({ title: () => page.value.title })
 <template>
   <UApp>
     <NuxtLayout>
-      <UContainer class="py-24 text-center">
-        <UIcon name="i-lucide-sprout" class="size-12 text-primary" />
-        <h1 class="mt-6 text-3xl font-bold">
+      <UContainer class="flex flex-col items-center py-16 text-center">
+        <div class="flex size-56 items-end justify-center overflow-hidden rounded-full bg-tint-cacti">
+          <PlantArt family="Cacti" class="h-48" />
+        </div>
+        <h1 class="mt-8 text-4xl font-bold tracking-tight sm:text-5xl">
           {{ page.title }}
         </h1>
         <p class="mt-3 text-muted">

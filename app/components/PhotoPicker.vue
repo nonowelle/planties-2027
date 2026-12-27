@@ -43,7 +43,7 @@ function pick(event: Event) {
 
     <ul v-if="kept.length || added.length" class="mb-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
       <li v-for="(photo, index) in kept" :key="photo.id" class="relative">
-        <img :src="resizedPhoto(photo.url, 300, 300)" :alt="`Photo ${index + 1}`" class="aspect-square w-full rounded-md object-cover">
+        <img :src="resizedPhoto(photo.url, 300, 300)" :alt="`Photo ${index + 1}`" class="aspect-square w-full rounded-xl object-cover">
         <UButton
           icon="i-lucide-x"
           color="neutral"
@@ -54,7 +54,7 @@ function pick(event: Event) {
         />
       </li>
       <li v-for="file in added" :key="preview(file)" class="relative">
-        <img :src="preview(file)" :alt="file.name" class="aspect-square w-full rounded-md object-cover">
+        <img :src="preview(file)" :alt="file.name" class="aspect-square w-full rounded-xl object-cover">
         <UButton
           icon="i-lucide-x"
           color="neutral"

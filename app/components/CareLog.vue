@@ -10,7 +10,7 @@ const { error, refresh } = await useAsyncData(
 
 <template>
   <section aria-labelledby="care-log">
-    <h2 id="care-log" class="text-2xl font-bold">
+    <h2 id="care-log" class="text-3xl font-bold">
       Care log
     </h2>
     <p class="mt-1 text-sm text-muted">
@@ -28,7 +28,7 @@ const { error, refresh } = await useAsyncData(
         class="mt-6"
       />
 
-      <ol v-if="store.entries.length" class="mt-8 divide-y divide-default border-y border-default">
+      <ol v-if="store.entries.length" class="mt-8 divide-y divide-default">
         <li v-for="entry in store.entries" :key="entry.id" class="flex items-start gap-4 py-4">
           <div class="min-w-0 flex-1">
             <NuxtTime :datetime="entry.createdAt" locale="en" date-style="medium" time-style="short" class="text-sm text-muted" />

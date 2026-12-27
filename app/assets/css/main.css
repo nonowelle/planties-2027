@@ -1,2 +1,70 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+@theme static {
+  /* Downloaded and served by @nuxt/fonts, which comes with Nuxt UI. */
+  --font-sans: 'Figtree', sans-serif;
+  --font-display: 'Gabarito', 'Figtree', sans-serif;
+
+  /* Buttons, links and the home page. */
+  --color-leaf-50: #effbea;
+  --color-leaf-100: #d9f5cd;
+  --color-leaf-200: #b5eaa0;
+  --color-leaf-300: #86d96b;
+  --color-leaf-400: #58c13f;
+  --color-leaf-500: #36a324;
+  --color-leaf-600: #268019;
+  --color-leaf-700: #1f6418;
+  --color-leaf-800: #1c4f19;
+  --color-leaf-900: #184218;
+  --color-leaf-950: #08240a;
+
+  /* Text, borders and backgrounds: greys with a little green in them. */
+  --color-moss-50: #f5f8f3;
+  --color-moss-100: #ebf0e8;
+  --color-moss-200: #dbe3d7;
+  --color-moss-300: #c1ccbd;
+  --color-moss-400: #9aaa98;
+  --color-moss-500: #5f705f;
+  --color-moss-600: #4d5d4f;
+  --color-moss-700: #35443a;
+  --color-moss-800: #22312a;
+  --color-moss-900: #121f18;
+  --color-moss-950: #0b1510;
+}
+
+/* One background colour per plant family, see app/utils/familyTint.ts. */
+@theme inline {
+  --color-tint-cacti: var(--tint-cacti);
+  --color-tint-palm: var(--tint-palm);
+  --color-tint-flower: var(--tint-flower);
+  --color-tint-green: var(--tint-green);
+}
+
+:root {
+  --ui-radius: 0.4rem;
+  --tint-cacti: #ffe394;
+  --tint-palm: #c3e4ff;
+  --tint-flower: #ffd3df;
+  --tint-green: #cdefbb;
+}
+
+.light, :root {
+  --ui-primary: var(--ui-color-primary-700);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-300);
+  --tint-cacti: #574716;
+  --tint-palm: #1d4460;
+  --tint-flower: #62293c;
+  --tint-green: #264d27;
+}
+
+@layer base {
+  h1, h2 {
+    font-family: var(--font-display);
+    color: var(--ui-text-highlighted);
+    text-wrap: balance;
+  }
+}

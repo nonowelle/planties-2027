@@ -18,7 +18,7 @@ const filters = [
 
 <template>
   <UContainer class="py-12">
-    <h1 class="text-3xl font-bold">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
       All plants
     </h1>
 
@@ -30,16 +30,14 @@ const filters = [
         :color="filter.family === family ? 'primary' : 'neutral'"
         :variant="filter.family === family ? 'solid' : 'outline'"
         :aria-current="filter.family === family ? 'true' : undefined"
-        class="rounded-full"
       >
+        <span v-if="filter.family" class="size-3 rounded-full" :class="familyTint(filter.family)" aria-hidden="true" />
         {{ filter.label }}
       </UButton>
     </nav>
 
     <LoadError v-if="error" @retry="refresh()" />
     <PlantGrid v-else-if="plants.length" :plants="plants" />
-    <p v-else class="text-muted">
-      {{ family ? 'No plants in this family yet.' : 'No plants yet.' }}
-    </p>
+    <EmptyPlants v-else :family="family" :title="family ? 'No plants in this family yet' : 'No plants yet'" />
   </UContainer>
 </template>
