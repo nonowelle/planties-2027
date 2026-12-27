@@ -2,9 +2,9 @@
 const { loggedIn, user, clear } = useUserSession()
 
 const links = [
-  { label: 'My collection', to: '/collection' },
-  { label: 'All plants', to: '/plants' },
-  { label: 'Add a plant', to: '/plants/new' },
+  { label: 'My collection', to: '/collection', icon: 'i-lucide-leaf' },
+  { label: 'All plants', to: '/plants', icon: 'i-lucide-users' },
+  { label: 'Add a plant', to: '/plants/new', icon: 'i-lucide-plus' },
 ]
 
 async function signOut() {
@@ -14,7 +14,6 @@ async function signOut() {
 
 const userMenu = computed(() => [
   [{ label: user.value?.name, type: 'label' as const }],
-  links.map(link => ({ ...link, class: 'sm:hidden' })),
   [{ label: 'Sign out', icon: 'i-lucide-log-out', onSelect: signOut }],
 ])
 </script>
@@ -50,6 +49,11 @@ const userMenu = computed(() => [
         <UButton v-else to="/login">
           Sign in
         </UButton>
+
+        <!-- Small screens: the links from the bar above, behind a hamburger button. -->
+        <UDropdownMenu v-if="loggedIn" :items="links" size="xl" :content="{ align: 'end' }" :ui="{ content: 'w-56 sm:hidden' }">
+          <UButton color="neutral" variant="ghost" size="xl" icon="i-lucide-menu" aria-label="Menu" class="sm:hidden" />
+        </UDropdownMenu>
       </div>
     </UContainer>
   </header>

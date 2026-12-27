@@ -6,9 +6,9 @@ const current = computed(() => props.photos[selected.value] ?? props.photos[0])
 </script>
 
 <template>
-  <div>
+  <div class="w-full max-w-80">
     <div class="aspect-4/5 overflow-hidden rounded-lg">
-      <PlantPhoto :url="current?.url" :name="name" :width="960" />
+      <PlantPhoto :url="current?.url" :name="name" />
     </div>
     <ul v-if="photos.length > 1" class="mt-3 grid grid-cols-5 gap-3">
       <li v-for="(photo, index) in photos" :key="photo.id">

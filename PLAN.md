@@ -33,9 +33,9 @@ One step at a time: each step leaves a working app and is reviewed before the ne
 - [x] **4. See plants.** API, Pinia store, "All plants" with family filter, "My collection", details page.
 - [x] **5. Add, edit and delete a plant.** Shared form, validation, owner checks on the server.
 - [x] **6. Photos.** Upload, gallery, remove.
-- [ ] **7. Care log.** Add and delete entries, now with a date on each one.
-- [ ] **8. Comments.** Add and delete.
-- [ ] **9. Finish.** Tests for the permission rules, error page, deployment.
+- [x] **7. Care log.** Add and delete entries, now with a date on each one.
+- [x] **8. Comments.** Add and delete.
+- [ ] **9. Finish.** Tests (done), error page (done), going online: follow "Put it online" in the README.
 
 ## Rules for every step
 

@@ -41,7 +41,7 @@ export const usePlantsStore = defineStore('plants', () => {
     }
     for (const file of added) {
       const body = new FormData()
-      body.append('photo', file)
+      body.append('photo', await shrinkPhoto(file))
       await $fetch(`/api/plants/${id}/photos`, { method: 'POST', body }).catch(() => failures++)
     }
     return failures
