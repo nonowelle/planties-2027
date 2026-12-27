@@ -69,5 +69,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
         </div>
       </div>
     </div>
+
+    <CareLog v-if="isOwner" :plant-id="plant.id" class="mt-16 max-w-2xl" />
   </UContainer>
 </template>
