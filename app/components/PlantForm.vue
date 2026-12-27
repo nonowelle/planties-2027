@@ -19,6 +19,8 @@ const state = reactive<Partial<PlantForm>>({
   notes: props.plant?.notes ?? '',
 })
 
+const families = PLANT_FAMILIES.map(name => ({ label: name, value: name }))
+
 const added = ref<File[]>([])
 const removed = ref<number[]>([])
 
@@ -53,7 +55,21 @@ async function onSubmit(form: PlantForm) {
       <UInput v-model="state.purchasedOn" type="date" class="w-full" />
     </UFormField>
     <UFormField label="Family" name="family" required>
-      <USelect v-model="state.family" :items="[...PLANT_FAMILIES]" placeholder="Choose a family" class="w-full" />
+      <URadioGroup
+        v-model="state.family"
+        :items="families"
+        variant="card"
+        indicator="hidden"
+        orientation="horizontal"
+        :ui="{ fieldset: 'grid grid-cols-2 gap-3 sm:grid-cols-4', item: 'relative items-stretch overflow-hidden rounded-xl p-0 has-data-[state=checked]:ring-2 has-data-[state=checked]:ring-primary', container: 'absolute', wrapper: 'ms-0 w-full', label: 'block w-full text-center' }"
+      >
+        <template #label="{ item }">
+          <span class="flex h-28 items-end justify-center" :class="familyTint(item.value)">
+            <PlantArt :family="item.value" class="h-24" />
+          </span>
+          <span class="block py-2.5">{{ item.label }}</span>
+        </template>
+      </URadioGroup>
     </UFormField>
     <UFormField label="Watering" name="watering" required eager-validation>
       <UInput v-model="state.watering" placeholder="Every week" class="w-full" />

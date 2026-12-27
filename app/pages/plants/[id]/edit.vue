@@ -36,8 +36,8 @@ async function save(form: PlantForm, photos: PhotoChanges) {
 </script>
 
 <template>
-  <UContainer v-if="plant" class="max-w-xl py-12">
-    <h1 class="mb-8 text-3xl font-bold">
+  <UContainer v-if="plant" class="max-w-2xl py-12">
+    <h1 class="mb-8 text-4xl font-bold tracking-tight sm:text-5xl wrap-break-word">
       Edit {{ plant.name }}
     </h1>
     <PlantForm :plant="plant" :cancel-to="`/plants/${plant.id}`" :save="save" />

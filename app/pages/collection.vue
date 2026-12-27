@@ -9,7 +9,7 @@ const { error, refresh } = await useAsyncData('plants', () => store.fetchPlants(
 <template>
   <UContainer class="py-12">
     <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-3xl font-bold">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
         My collection
       </h1>
       <UButton to="/plants/new" icon="i-lucide-plus">
@@ -19,8 +19,10 @@ const { error, refresh } = await useAsyncData('plants', () => store.fetchPlants(
 
     <LoadError v-if="error" @retry="refresh()" />
     <PlantGrid v-else-if="store.mine.length" :plants="store.mine" />
-    <p v-else class="text-muted">
-      You don't have any plants yet.
-    </p>
+    <EmptyPlants v-else title="You don't have any plants yet">
+      <UButton to="/plants/new" size="xl">
+        Add your first plant
+      </UButton>
+    </EmptyPlants>
   </UContainer>
 </template>

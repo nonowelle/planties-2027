@@ -11,7 +11,7 @@ const { error, refresh } = await useAsyncData(
 
 <template>
   <section aria-labelledby="comments">
-    <h2 id="comments" class="text-2xl font-bold">
+    <h2 id="comments" class="text-3xl font-bold">
       Comments
     </h2>
     <p class="mt-1 text-sm text-muted">
@@ -29,7 +29,7 @@ const { error, refresh } = await useAsyncData(
         class="mt-6"
       />
 
-      <ol v-if="store.comments.length" class="mt-8 divide-y divide-default border-y border-default">
+      <ol v-if="store.comments.length" class="mt-8 divide-y divide-default">
         <li v-for="comment in store.comments" :key="comment.id" class="flex items-start gap-3 py-4">
           <UAvatar :src="comment.author.avatarUrl ?? undefined" :alt="comment.author.name" referrerpolicy="no-referrer" size="sm" />
           <div class="min-w-0 flex-1">

@@ -19,10 +19,10 @@ const userMenu = computed(() => [
 </script>
 
 <template>
-  <header class="border-b border-default">
+  <header class="sticky top-0 z-40 bg-default">
     <UContainer class="flex h-16 items-center gap-6">
-      <NuxtLink to="/" class="flex items-center gap-2 text-lg font-semibold">
-        <UIcon name="i-lucide-sprout" class="size-6 text-primary" />
+      <NuxtLink to="/" class="flex items-center gap-2 font-display text-2xl font-bold text-highlighted">
+        <UIcon name="i-lucide-sprout" class="size-7 text-primary" />
         Planties
       </NuxtLink>
 
@@ -34,6 +34,7 @@ const userMenu = computed(() => [
           color="neutral"
           variant="ghost"
           active-color="primary"
+          active-variant="soft"
         >
           {{ link.label }}
         </UButton>

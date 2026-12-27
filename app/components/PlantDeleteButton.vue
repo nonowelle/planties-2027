@@ -19,7 +19,7 @@ async function remove() {
     confirm-label="Delete plant"
     :remove="remove"
   >
-    <UButton color="error" variant="outline" icon="i-lucide-trash-2">
+    <UButton color="neutral" variant="ghost" class="hover:bg-default/50" icon="i-lucide-trash-2">
       Delete
     </UButton>
   </ConfirmDelete>

@@ -23,8 +23,8 @@ async function save(form: PlantForm, photos: PhotoChanges) {
 </script>
 
 <template>
-  <UContainer class="max-w-xl py-12">
-    <h1 class="mb-8 text-3xl font-bold">
+  <UContainer class="max-w-2xl py-12">
+    <h1 class="mb-8 text-4xl font-bold tracking-tight sm:text-5xl">
       Add a plant
     </h1>
     <PlantForm cancel-to="/collection" :save="save" />
