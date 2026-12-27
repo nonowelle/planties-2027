@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": "^24.15.0 || >=26.0.0"
+    "node": "^24.15.0"
   },
   "scripts": {
     "dev": "nuxt dev",
@@ -14,7 +14,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node server/db/seed.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "test": "nuxt build --envName test && vitest run",
+    "db:migrate:production": "node --env-file=.env.production node_modules/drizzle-kit/bin.cjs migrate"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.169",
@@ -34,6 +36,7 @@
   "devDependencies": {
     "drizzle-kit": "^0.31.11",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.4.5"
   }
 }

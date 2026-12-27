@@ -21,6 +21,16 @@ export default defineNuxtConfig({
       session: { cookie: { secure: false } },
     },
   },
+  // The server only runs on Node 24, so there's no need to compile for older versions.
+  // server/utils/db.ts depends on this.
+  nitro: { esbuild: { options: { target: 'es2022' } } },
+  // Used by `npm test`, so it can run while the dev server is open.
+  $test: {
+    buildDir: '.cache/test/nuxt',
+    nitro: { output: { dir: '.cache/test/output' } },
+    // Lets tests/server.ts point sign-in at its stand-in for Google.
+    runtimeConfig: { oauth: { google: { tokenURL: '', userURL: '' } } },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
