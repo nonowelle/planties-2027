@@ -6,20 +6,6 @@ const { error, refresh } = await useAsyncData(
   `care-${props.plantId}`,
   () => store.fetchEntries(props.plantId).then(() => true),
 )
-
-const state = reactive({ body: '' })
-const failed = ref(false)
-
-async function add(form: CareForm) {
-  failed.value = false
-  try {
-    await store.addEntry(form)
-    state.body = ''
-  }
-  catch {
-    failed.value = true
-  }
-}
 </script>
 
 <template>
@@ -33,25 +19,14 @@ async function add(form: CareForm) {
 
     <LoadError v-if="error" title="We couldn't load the care log" class="mt-6" @retry="refresh()" />
     <template v-else>
-      <!-- Checked while typing only, for the reason given in PlantForm. -->
-      <UForm
+      <MessageForm
         :schema="careFormSchema"
-        :state="state"
-        :validate-on="['input']"
-        :validate-on-input-delay="0"
-        class="mt-6 space-y-3"
-        @submit="event => add(event.data)"
-      >
-        <UFormField label="New entry" name="body" eager-validation>
-          <UTextarea v-model="state.body" :rows="2" placeholder="Watered, repotted, new leaf…" class="w-full" />
-        </UFormField>
-        <p v-if="failed" role="alert" class="text-sm text-error">
-          We couldn't save your entry. Please try again.
-        </p>
-        <UButton type="submit" loading-auto>
-          Add entry
-        </UButton>
-      </UForm>
+        label="New entry"
+        placeholder="Watered, repotted, new leaf…"
+        submit-label="Add entry"
+        :save="store.addEntry"
+        class="mt-6"
+      />
 
       <ol v-if="store.entries.length" class="mt-8 divide-y divide-default border-y border-default">
         <li v-for="entry in store.entries" :key="entry.id" class="flex items-start gap-4 py-4">

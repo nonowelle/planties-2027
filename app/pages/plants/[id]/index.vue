@@ -70,6 +70,10 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
       </div>
     </div>
 
-    <CareLog v-if="isOwner" :plant-id="plant.id" class="mt-12 max-w-2xl" />
+    <!-- Side by side on wide screens, so neither is hidden below the other. -->
+    <div class="mt-12 grid gap-12 lg:grid-cols-2">
+      <CareLog v-if="isOwner" :plant-id="plant.id" />
+      <PlantComments :plant-id="plant.id" />
+    </div>
   </UContainer>
 </template>
