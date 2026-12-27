@@ -21,6 +21,7 @@
     "@libsql/client": "^0.18.0",
     "@nuxt/ui": "^4.13.3",
     "@pinia/nuxt": "^1.0.4",
+    "cloudinary": "^2.12.1",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.5",

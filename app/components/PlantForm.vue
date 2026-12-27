@@ -1,9 +1,14 @@
 <script setup lang="ts">
+export interface PhotoChanges {
+  added: File[]
+  removed: number[]
+}
+
 const props = defineProps<{
   /** The plant to edit; leave out to add a new one. */
-  plant?: PlantForm
+  plant?: PlantForm & Pick<PlantDetails, 'photos'>
   cancelTo: string
-  save: (form: PlantForm) => Promise<void>
+  save: (form: PlantForm, photos: PhotoChanges) => Promise<void>
 }>()
 
 const state = reactive<Partial<PlantForm>>({
@@ -14,12 +19,15 @@ const state = reactive<Partial<PlantForm>>({
   notes: props.plant?.notes ?? '',
 })
 
+const added = ref<File[]>([])
+const removed = ref<number[]>([])
+
 const failed = ref(false)
 
 async function onSubmit(form: PlantForm) {
   failed.value = false
   try {
-    await props.save(form)
+    await props.save(form, { added: added.value, removed: removed.value })
   }
   catch {
     failed.value = true
@@ -53,6 +61,8 @@ async function onSubmit(form: PlantForm) {
     <UFormField label="Notes" name="notes" eager-validation>
       <UTextarea v-model="state.notes" :rows="4" class="w-full" />
     </UFormField>
+
+    <PhotoPicker v-model:added="added" v-model:removed="removed" :existing="plant?.photos ?? []" />
 
     <UAlert
       v-if="failed"

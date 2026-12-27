@@ -18,9 +18,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
     </UButton>
 
     <div class="mt-6 grid gap-10 md:grid-cols-2">
-      <div class="aspect-4/5 overflow-hidden rounded-lg">
-        <PlantPhoto :url="plant.photos[0]?.url" :name="plant.name" />
-      </div>
+      <PlantGallery :photos="plant.photos" :name="plant.name" />
 
       <div>
         <h1 class="text-4xl font-bold">

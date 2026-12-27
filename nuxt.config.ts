@@ -10,6 +10,8 @@ export default defineNuxtConfig({
       url: 'file:.data/planties.db',
       authToken: '',
     },
+    // Photo storage, set by NUXT_CLOUDINARY_CLOUD_NAME, _API_KEY and _API_SECRET.
+    cloudinary: { cloudName: '', apiKey: '', apiSecret: '' },
     // Members stay signed in for a week.
     session: { maxAge: 60 * 60 * 24 * 7 },
   },

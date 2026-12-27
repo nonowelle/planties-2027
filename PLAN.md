@@ -13,7 +13,7 @@ One step at a time: each step leaves a working app and is reviewed before the ne
 | Database | MongoDB + Mongoose | SQLite (libSQL) + Drizzle ORM |
 | Sign-in | Username and password (Passport) | SSO with Google (`nuxt-auth-utils`) |
 | Validation | Joi | Zod, shared by forms and API |
-| Photos | Multer + Cloudinary | Cloudinary *(to confirm, step 6)* |
+| Photos | Multer + Cloudinary | Cloudinary |
 
 ## Features to keep
 
@@ -32,7 +32,7 @@ One step at a time: each step leaves a working app and is reviewed before the ne
 - [x] **3. Sign in with SSO.** Login, logout, session, protected pages, navigation for signed-in users.
 - [x] **4. See plants.** API, Pinia store, "All plants" with family filter, "My collection", details page.
 - [x] **5. Add, edit and delete a plant.** Shared form, validation, owner checks on the server.
-- [ ] **6. Photos.** Upload, gallery, remove.
+- [x] **6. Photos.** Upload, gallery, remove.
 - [ ] **7. Care log.** Add and delete entries, now with a date on each one.
 - [ ] **8. Comments.** Add and delete.
 - [ ] **9. Finish.** Tests for the permission rules, error page, deployment.

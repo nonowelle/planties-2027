@@ -8,7 +8,7 @@ Built with Nuxt, Vue, Pinia and Nuxt UI. See [PLAN.md](PLAN.md) for progress.
 
 Requires Node 24.15 or later.
 
-Copy `.env.example` to `.env` and add your Google sign-in keys, then:
+Copy `.env.example` to `.env` and add your Google sign-in and Cloudinary keys, then:
 
 ```sh
 npm install

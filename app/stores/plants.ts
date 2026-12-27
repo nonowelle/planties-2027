@@ -32,10 +32,25 @@ export const usePlantsStore = defineStore('plants', () => {
     if (current.value?.id === id) Object.assign(current.value, form)
   }
 
+  /** Returns how many changes failed, so the rest are kept. */
+  async function savePhotos(id: number, { added, removed }: { added: File[], removed: number[] }) {
+    let failures = 0
+    // Removals first, to make room; one at a time, to keep the photos in order.
+    for (const photoId of removed) {
+      await $fetch(`/api/plants/${id}/photos/${photoId}`, { method: 'DELETE' }).catch(() => failures++)
+    }
+    for (const file of added) {
+      const body = new FormData()
+      body.append('photo', file)
+      await $fetch(`/api/plants/${id}/photos`, { method: 'POST', body }).catch(() => failures++)
+    }
+    return failures
+  }
+
   async function deletePlant(id: number) {
     await $fetch(`/api/plants/${id}`, { method: 'DELETE' })
     plants.value = plants.value.filter(plant => plant.id !== id)
   }
 
-  return { plants, current, mine, inFamily, fetchPlants, fetchPlant, createPlant, updatePlant, deletePlant }
+  return { plants, current, mine, inFamily, fetchPlants, fetchPlant, createPlant, updatePlant, savePhotos, deletePlant }
 })
